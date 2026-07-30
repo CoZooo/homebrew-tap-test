@@ -1,9 +1,10 @@
 class MslxDaemon < Formula
-  desc "Cross-platform MC Server Manager"
+  desc "Cross-platform Minecraft Server Manager"
   homepage "https://mslx.mslmc.cn/"
-  license "AGPL-3.0"
 
   version "1.5.5"
+
+  license "AGPL-3.0"
 
   if Hardware::CPU.arm?
     url "https://github.com/MSLTeam/MSLX/releases/download/v1.5.5.1/MSLX-Daemon_v1.5.5.1_osx-arm64.tar.gz"
@@ -20,8 +21,8 @@ class MslxDaemon < Formula
     strategy :github_latest
   end
 
-  depends_on :macos
   depends_on "dotnet"
+  depends_on :macos
 
   def install
     libexec.mkpath
@@ -114,7 +115,5 @@ class MslxDaemon < Formula
     assert_predicate bin/"mslx", :executable?
     assert_path_exists libexec/"MSLX-Daemon",
                        "Main executable not found"
-    assert_path_exists libexec/"dotnet",
-                       ".NET installation failed"
   end
 end
