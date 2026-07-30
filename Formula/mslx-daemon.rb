@@ -67,7 +67,7 @@ class MslxDaemon < Formula
           [ "$STATUS" -ne 0 ] && exit "$STATUS"
           exit 1
         fi
-        cat "$ACCOUNT_FILE"
+        open "$ACCOUNT_FILE"
         wait "$DAEMON_PID"
         STATUS=$?
         trap - INT TERM EXIT
@@ -79,21 +79,17 @@ class MslxDaemon < Formula
     chmod "+x", bin/"mslx"
   end
 
-  def post_install
-    system HOMEBREW_BREW_FILE, "services", "start", name
-  end
-
   def caveats
     <<~EOS
+      安装完成。请启动 MSLX-Daemon 服务：
+        brew services start mslx-daemon
+
       数据目录: ~/Library/Application Support/MSLX/MSLXData/DaemonData
       安装日志: ~/Library/Application Support/MSLX/MSLXData/mslx-init.log
       运行日志: #{var}/log/mslx.log
 
-      MSLX-Daemon 服务已自动启动。如需停止，请运行：
+      如需停止服务，请运行：
         brew services stop mslx-daemon
-
-      首次安装后，请查看安装日志获取初始管理员账号信息：
-        cat "$HOME/Library/Application Support/MSLX/MSLXData/DaemonData/默认账户信息.txt"
 
       如需彻底卸载（包括用户数据），请运行：
         brew zap mslx-daemon
