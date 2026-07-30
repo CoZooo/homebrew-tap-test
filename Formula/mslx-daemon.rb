@@ -1,6 +1,7 @@
 class MslxDaemon < Formula
   desc "Cross-platform MC Server Manager"
   homepage "https://mslx.mslmc.cn/"
+  license "AGPL-3.0"
 
   version "1.5.5.1"
 
@@ -20,19 +21,15 @@ class MslxDaemon < Formula
   end
 
   depends_on :macos
-  depends_on "wget"
+  depends_on "dotnet"
 
   def install
     libexec.mkpath
-    system "wget", "https://dot.net/v1/dotnet-install.sh", "-O", "dotnet-install.sh"
-    chmod "+x", "dotnet-install.sh"
-    system "./dotnet-install.sh", "--install-dir", "#{libexec}/dotnet", "--channel", "10.0", "--no-path"
-    rm "dotnet-install.sh"
     libexec.install "MSLX-Daemon"
     (bin/"mslx").write <<~EOS
       #!/bin/bash
-      export DOTNET_ROOT="#{libexec}/dotnet"
-      export PATH="#{libexec}/dotnet:$PATH"
+      export DOTNET_ROOT="$(brew --prefix dotnet)/libexec"
+      export PATH="$(brew --prefix dotnet)/libexec:$PATH"
       DATA_DIR="$HOME/Library/Application Support/MSLX/MSLXData"
       DAEMON_DATA="$DATA_DIR/DaemonData"
       DATA_LINK="#{libexec}/DaemonData"
@@ -47,8 +44,8 @@ class MslxDaemon < Formula
       ln -sfn "$DAEMON_DATA" "$DATA_LINK"
 
       cd "#{libexec}"
-      if ! command -v #{libexec}/dotnet/dotnet &> /dev/null; then
-        echo "错误：.NET 运行时未正确安装" >&2
+      if ! command -v $(brew --prefix dotnet)/libexec/dotnet &> /dev/null; then
+        echo "错误：.NET 运行时未正确安装，请运行 'brew install dotnet'" >&2
         exit 1
       fi
       if [ ! -f "$INIT_LOG" ]; then
