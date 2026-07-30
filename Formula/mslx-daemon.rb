@@ -2,7 +2,7 @@ class MslxDaemon < Formula
   desc "Cross-platform Minecraft Server Manager"
   homepage "https://mslx.mslmc.cn/"
 
-  version "1.5.5"
+  version "1.5.5.1"
 
   license "AGPL-3.0"
 
