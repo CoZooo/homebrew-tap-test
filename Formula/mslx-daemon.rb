@@ -28,6 +28,8 @@ class MslxDaemon < Formula
     libexec.install "MSLX-Daemon"
     (bin/"mslx").write <<~EOS
       #!/bin/bash
+      export PATH="/usr/local/bin:$PATH"
+      export PATH="/opt/homebrew/bin:$PATH"
       export DOTNET_ROOT="$(brew --prefix dotnet)/libexec"
       export PATH="$(brew --prefix dotnet)/libexec:$PATH"
       DATA_DIR="$HOME/Library/Application Support/MSLX/MSLXData"
