@@ -3,7 +3,7 @@ class MslxDaemon < Formula
   homepage "https://mslx.mslmc.cn/"
   license "AGPL-3.0"
 
-  version "1.5.5.1"
+  version "1.5.5"
 
   if Hardware::CPU.arm?
     url "https://github.com/MSLTeam/MSLX/releases/download/v1.5.5.1/MSLX-Daemon_v1.5.5.1_osx-arm64.tar.gz"
