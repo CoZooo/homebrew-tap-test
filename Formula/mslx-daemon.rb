@@ -26,7 +26,7 @@ class MslxDaemon < Formula
     libexec.mkpath
     system "wget", "https://dot.net/v1/dotnet-install.sh", "-O", "dotnet-install.sh"
     chmod "+x", "dotnet-install.sh"
-    system "./dotnet-install.sh", "--install-dir", "#{libexec}/dotnet", "--channel", "10.0"
+    system "./dotnet-install.sh", "--install-dir", "#{libexec}/dotnet", "--channel", "10.0", "--no-path"
     rm "dotnet-install.sh"
     libexec.install "MSLX-Daemon"
     (bin/"mslx").write <<~EOS
@@ -84,10 +84,6 @@ class MslxDaemon < Formula
     keep_alive true
     log_path var/"log/mslx.log"
     error_log_path var/"log/mslx-error.log"
-  end
-
-  def post_install
-    system HOMEBREW_BREW_FILE, "services", "start", name
   end
 
   def caveats
