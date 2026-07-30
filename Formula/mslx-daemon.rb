@@ -2,16 +2,16 @@ class MslxDaemon < Formula
   desc "Cross-platform MC Server Manager"
   homepage "https://mslx.mslmc.cn/"
 
-  version "1.5.5"
+  version "1.5.5.1"
 
   if Hardware::CPU.arm?
-    url "https://github.com/MSLTeam/MSLX/releases/download/v1.5.5/MSLX-Daemon_v1.5.5_osx-arm64.tar.gz"
-    sha256 "77248bdf23331344fb89200d92dd4842bad71535cd1c36e87d92736b1f9c632d"
+    url "https://github.com/MSLTeam/MSLX/releases/download/v1.5.5.1/MSLX-Daemon_v1.5.5.1_osx-arm64.tar.gz"
+    sha256 "ffa3f02251e732c5bbb2129e0026f7318a22a21cfa94b9abd6e95091f75e580e"
   end
 
   if Hardware::CPU.intel?
-    url "https://github.com/MSLTeam/MSLX/releases/download/v1.5.5/MSLX-Daemon_v1.5.5_osx-x64.tar.gz"
-    sha256 "489b8918ae6e76c5f548d21c8d9d82ccceee8bd1e9fa5369fa6f60fa1e9a58cb"
+    url "https://github.com/MSLTeam/MSLX/releases/download/v1.5.5.1/MSLX-Daemon_v1.5.5.1_osx-x64.tar.gz"
+    sha256 "12933e18a91dc7ceee58f534926e417438f9569752b276008cbe270183fea97f"
   end
 
   livecheck do
