@@ -2,6 +2,8 @@ class MslxDaemon < Formula
   desc "Cross-platform MC Server Manager"
   homepage "https://mslx.mslmc.cn/"
 
+  version "1.5.5"
+
   if Hardware::CPU.arm?
     url "https://github.com/MSLTeam/MSLX/releases/download/v1.5.5/MSLX-Daemon_v1.5.5_osx-arm64.tar.gz"
     sha256 "77248bdf23331344fb89200d92dd4842bad71535cd1c36e87d92736b1f9c632d"
