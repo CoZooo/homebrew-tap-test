@@ -79,6 +79,17 @@ class MslxDaemon < Formula
     chmod "+x", bin/"mslx"
   end
 
+  service do
+    run [opt_bin/"mslx"]
+    keep_alive true
+    log_path var/"log/mslx.log"
+    error_log_path var/"log/mslx-error.log"
+  end
+
+  def post_install
+    system HOMEBREW_BREW_FILE, "services", "start", name
+  end
+
   def caveats
     <<~EOS
       安装完成。请启动 MSLX-Daemon 服务：
@@ -94,13 +105,6 @@ class MslxDaemon < Formula
       如需彻底卸载（包括用户数据），请运行：
         brew zap mslx-daemon
     EOS
-  end
-
-  service do
-    run [opt_bin/"mslx"]
-    keep_alive true
-    log_path var/"log/mslx.log"
-    error_log_path var/"log/mslx-error.log"
   end
 
   def zap
