@@ -34,18 +34,44 @@ class MslxDaemon < Formula
       export DOTNET_ROOT="#{libexec}/dotnet"
       export PATH="#{libexec}/dotnet:$PATH"
       DATA_DIR="$HOME/Library/Application Support/MSLX/MSLXData"
-      mkdir -p "$DATA_DIR"
-      cd "$DATA_DIR"
+      DAEMON_DATA="$DATA_DIR/DaemonData"
+      DATA_LINK="#{libexec}/DaemonData"
       INIT_LOG="$DATA_DIR/mslx-init.log"
+      ACCOUNT_FILE="$DAEMON_DATA/默认账户信息.txt"
+
+      mkdir -p "$DATA_DIR" "$DAEMON_DATA"
+      if [ -e "$DATA_LINK" ] && [ ! -L "$DATA_LINK" ]; then
+        cp -R "$DATA_LINK/." "$DAEMON_DATA/"
+        rm -rf "$DATA_LINK"
+      fi
+      ln -sfn "$DAEMON_DATA" "$DATA_LINK"
+
+      cd "#{libexec}"
       if ! command -v #{libexec}/dotnet/dotnet &> /dev/null; then
         echo "错误：.NET 运行时未正确安装" >&2
         exit 1
       fi
       if [ ! -f "$INIT_LOG" ]; then
         echo "=== MSLX 首次运行初始化 - $(date) ===" > "$INIT_LOG"
-        echo "数据目录: $DATA_DIR" >> "$INIT_LOG"
-        echo "" >> "$INIT_LOG"
-        "#{libexec}/MSLX-Daemon" 2>&1 | tee -a "$INIT_LOG"
+        "#{libexec}/MSLX-Daemon" >> "$INIT_LOG" 2>&1 &
+        DAEMON_PID=$!
+        trap 'kill "$DAEMON_PID" 2>/dev/null || true' INT TERM EXIT
+        while [ ! -f "$ACCOUNT_FILE" ] && kill -0 "$DAEMON_PID" 2>/dev/null; do
+          sleep 1
+        done
+        if [ ! -f "$ACCOUNT_FILE" ]; then
+          wait "$DAEMON_PID"
+          STATUS=$?
+          rm -f "$INIT_LOG"
+          echo "错误：未生成默认账户信息文件" >&2
+          [ "$STATUS" -ne 0 ] && exit "$STATUS"
+          exit 1
+        fi
+        cat "$ACCOUNT_FILE"
+        wait "$DAEMON_PID"
+        STATUS=$?
+        trap - INT TERM EXIT
+        exit "$STATUS"
       else
         exec "#{libexec}/MSLX-Daemon"
       fi
@@ -53,11 +79,18 @@ class MslxDaemon < Formula
     chmod "+x", bin/"mslx"
   end
 
+  def post_install
+    system HOMEBREW_BREW_FILE, "services", "start", name
+  end
+
   def caveats
     <<~EOS
       数据目录: ~/Library/Application Support/MSLX/MSLXData/
       安装日志: ~/Library/Application Support/MSLX/MSLXData/mslx-init.log
       运行日志: #{var}/log/mslx.log
+
+      MSLX-Daemon 服务已自动启动。如需停止，请运行：
+        brew services stop mslx-daemon
 
       首次安装后，请查看安装日志获取初始管理员账号信息：
         cat "$HOME/Library/Application Support/MSLX/MSLXData/DaemonData/默认账户信息.txt"
