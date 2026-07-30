@@ -85,7 +85,7 @@ class MslxDaemon < Formula
 
   def caveats
     <<~EOS
-      数据目录: ~/Library/Application Support/MSLX/MSLXData/
+      数据目录: ~/Library/Application Support/MSLX/MSLXData/DaemonData
       安装日志: ~/Library/Application Support/MSLX/MSLXData/mslx-init.log
       运行日志: #{var}/log/mslx.log
 
